@@ -1,0 +1,34 @@
+{% extends "teacher_base.html" %}
+
+{% block content %}
+<h2 style="text-align:center; margin-bottom:20px;">All Exams</h2>
+
+{% if all_exams %}
+<div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+
+    {% for class_doc in all_exams %}
+    <div style="border:1px solid #ddd; border-radius:12px; padding:20px; background:#f9f9f9; box-shadow:0 2px 6px rgba(0,0,0,0.1);">
+        <h3 style="color:#333; margin-bottom:10px;">Class/Subject: {{ class_doc.class_subject }}</h3>
+
+        {% if class_doc.exams %}
+            {% for exam in class_doc.exams %}
+            <div style="border:1px solid #eee; border-radius:10px; padding:15px; margin-bottom:15px; background:#fff; transition: transform 0.2s; cursor:pointer;"
+                 onmouseover="this.style.transform='scale(1.03)'" onmouseout="this.style.transform='scale(1)'">
+                <h4 style="margin:0 0 5px 0; color:#007bff;">{{ exam.name }}</h4>
+                <p style="margin:5px 0;">Duration: {{ exam.duration }} mins</p>
+                <p style="margin:5px 0;">Total Marks: {{ exam.total_marks }}</p>
+                <a href="{{ exam.form_link }}" target="_blank" 
+                   style="display:inline-block; margin-top:8px; padding:8px 12px; background:#007bff; color:white; border-radius:6px; text-decoration:none; font-weight:bold;">Take Exam</a>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p>No exams for this class.</p>
+        {% endif %}
+    </div>
+    {% endfor %}
+
+</div>
+{% else %}
+<p style="text-align:center; font-size:18px; color:#888;">No exams found.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="exam-page">
+    <h2>Available Exams</h2>
+    <p>Click on an exam to start it (Google Form will open in a new tab).</p>
+
+    <div class="exam-list">
+        {% if exams %}
+            {% for exam in exams %}
+            <div class="exam-card">
+                <!-- Display the exam name -->
+                <h3>{{ exam.name }}</h3>
+
+                <!-- Optional: other exam details -->
+                <p><strong>Duration:</strong> {{ exam.duration }} mins</p>
+                <p><strong>Total Marks:</strong> {{ exam.total_marks }}</p>
+
+                <!-- Link to exam -->
+                <a href="{{ exam.form_link }}" target="_blank" class="btn start-btn">Start Exam</a>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p>No exams available for your class/subject.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

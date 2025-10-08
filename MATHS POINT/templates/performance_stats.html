@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="performance-container">
+    <h2>📊 Performance Statistics for {{ user }}</h2>
+
+    {% if marks and marks|length > 0 %}
+        <canvas id="performanceChart" width="800" height="400"></canvas>
+    {% else %}
+        <p>No marks available yet.</p>
+    {% endif %}
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    // Safely parse arrays from Flask into JS
+    const marks = JSON.parse('{{ marks | tojson | safe }}');
+    const avgMarks = JSON.parse('{{ avg_marks | tojson | safe }}');
+    const highMarks = JSON.parse('{{ high_marks | tojson | safe }}');
+
+    if (marks.length > 0) {
+        const ctx = document.getElementById('performanceChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: marks.map((_, i) => `Test ${i + 1}`),
+                datasets: [
+                    {
+                        label: 'Your Marks',
+                        data: marks,
+                        borderColor: '#007bff',
+                        backgroundColor: 'rgba(0, 123, 255, 0.1)',
+                        tension: 0.3,
+                        borderWidth: 3,
+                        fill: true
+                    },
+                    {
+                        label: 'Class Average',
+                        data: avgMarks,
+                        borderColor: '#ffa500',
+                        backgroundColor: 'rgba(255, 165, 0, 0.1)',
+                        tension: 0.3,
+                        borderWidth: 3,
+                        fill: true
+                    },
+                    {
+                        label: 'Highest Marks',
+                        data: highMarks,
+                        borderColor: '#28a745',
+                        backgroundColor: 'rgba(40, 167, 69, 0.1)',
+                        tension: 0.3,
+                        borderWidth: 3,
+                        fill: true
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { position: 'top', labels: { color: 'white' } },
+                    title: { display: true, text: 'Performance Over Time', color: 'white', font: { size: 20 } }
+                },
+                scales: {
+                    x: { ticks: { color: 'white' }, grid: { color: 'rgba(255,255,255,0.1)' } },
+                    y: { beginAtZero: true, ticks: { color: 'white' }, grid: { color: 'rgba(255,255,255,0.1)' } }
+                }
+            }
+        });
+    }
+</script>
+
+{% endblock %}

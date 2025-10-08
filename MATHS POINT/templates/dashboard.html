@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard">
+    <h2 class="dashboard-title">Welcome, {{ user }}!</h2>
+    <div class="dashboard-buttons">
+        <a href="{{ url_for('new_exams') }}" class="btn dashboard-btn">New Exams</a>
+        <a href="{{ url_for('performance_stats') }}" class="btn dashboard-btn">Performance Stats</a>
+    </div>
+</div>
+{% endblock %}

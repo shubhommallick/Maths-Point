@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Teacher Dashboard{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Logout button -->
+    <a href="{{ url_for('logout') }}" style="
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        padding: 10px 20px;
+        background-color: #ff4d4d;
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+    ">Logout</a>
+
+    {% block content %}
+    <!-- Teacher content goes here -->
+    {% endblock %}
+</body>
+</html>

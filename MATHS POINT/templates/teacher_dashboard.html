@@ -1,0 +1,37 @@
+{% extends "teacher_base.html" %}
+{% block content %}
+<div class="dashboard">
+    <h2>Welcome, {{ teacher }}!</h2>
+
+    <div class="buttons">
+        <a href="{{ url_for('teacher_exams') }}" class="btn">View Exams</a>
+        <a href="{{ url_for('add_exam') }}" class="btn">Add New Exam</a>
+        <a href="{{ url_for('fee_details') }}" class="btn">Fee Details</a>
+        <a href="{{ url_for('student_stats') }}" class="btn">Student Stats</a>
+    </div>
+</div>
+
+<style>
+.dashboard {
+    text-align: center;
+    margin-top: 50px;
+}
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 40px;
+}
+.btn {
+    background-color: #007bff;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 16px;
+}
+.btn:hover {
+    background-color: #0056b3;
+}
+</style>
+{% endblock %}

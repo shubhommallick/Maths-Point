@@ -1,0 +1,36 @@
+{% extends "teacher_base.html" %}
+{% block content %}
+<div class="fees-container">
+    <h2 style="color:#0d47a1;">💰 Student Fees Status</h2>
+
+    {% if grouped_fees %}
+        {% for class_subject, students in grouped_fees.items() %}
+            <div class="class-block" style="margin-bottom:40px;">
+                <h3 style="color:#1976d2;">Class: {{ class_subject }}</h3>
+                {% if students %}
+                    <table style="width:100%; border-collapse: collapse; margin-top:10px;">
+                        <thead>
+                            <tr style="background-color:#1976d2; color:white;">
+                                <th style="padding:8px; border:1px solid #ddd;">Student Name</th>
+                                <th style="padding:8px; border:1px solid #ddd;">Fees Paid</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for s in students %}
+                                <tr style="border-bottom:1px solid #ddd;">
+                                    <td style="padding:8px;">{{ s.name }}</td>
+                                    <td style="padding:8px;">{{ s.fees_paid }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                {% else %}
+                    <p>No student data for this class.</p>
+                {% endif %}
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No student data available.</p>
+    {% endif %}
+</div>
+{% endblock %}

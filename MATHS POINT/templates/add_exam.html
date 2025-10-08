@@ -1,0 +1,67 @@
+{% extends "teacher_base.html" %}
+{% block content %}
+<div class="form-container">
+    <h2>Add New Exam</h2>
+
+    <form method="POST" action="{{ url_for('add_exam') }}">
+        <label>Class & Subject:</label>
+        <input type="text" name="class_subject" required placeholder="e.g. 10 - Mathematics">
+
+        <label>Exam Name:</label>
+        <input type="text" name="name" required>
+
+        <label>Duration (in minutes):</label>
+        <input type="number" name="duration" required>
+
+        <label>Total Marks:</label>
+        <input type="number" name="total_marks" required>
+
+        <label>Google Form Link:</label>
+        <input type="url" name="form_link" required>
+
+        <button type="submit">Add Exam</button>
+    </form>
+</div>
+
+<!-- Put the updated CSS here -->
+<style>
+.form-container {
+    width: 400px;
+    margin: 60px auto;
+    padding: 30px;
+    background: rgba(249, 249, 249, 0.95);
+    border-radius: 12px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+label {
+    display: block;
+    margin-top: 10px;
+    font-weight: bold;
+    color: #333333; /* dark color for visibility */
+}
+input {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    background: #fff;
+    color: #000;
+}
+button {
+    margin-top: 15px;
+    width: 100%;
+    padding: 10px;
+    background: #007bff;
+    border: none;
+    color: white;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+button:hover {
+    background: #0056b3;
+}
+</style>
+
+{% endblock %}
