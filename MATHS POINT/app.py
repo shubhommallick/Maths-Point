@@ -6,7 +6,7 @@ app = Flask(__name__)
 app.secret_key = 'your_secret_key'
 
 # Connect to MongoDB (local or Atlas)
-client = MongoClient("mongodb://localhost:27017/")
+client = MongoClient("mongodb+srv://student_db:babi2005@cluster0.5q9zecb.mongodb.net/")
 db = client['student_db']
 users = db['users']
 students = db['students']
@@ -368,3 +368,4 @@ def fee_details():
 if __name__ == '__main__':
 
     app.run(debug=True)
+
